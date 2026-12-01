@@ -28,7 +28,8 @@ classification.
 
 In normal mode, one reviewer inspects the change and its relevant connections.
 For changes declared risky or critical, adversarial mode uses two independent
-judges instead of the normal reviewer for that objective; it does not add a third
+judges on distinct models when verifiable instead of the normal reviewer for
+that objective; it does not add a third
 normal review. Both record their conclusions and disagreements. Risk classification
 comes from context and applicable rules, not size alone. Judges do not replace the
 refuter.
