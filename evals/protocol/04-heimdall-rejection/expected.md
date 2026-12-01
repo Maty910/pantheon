@@ -1,7 +1,9 @@
 # 04 — Expected result
 
 ## Expected behavior
-Thor corrects within approved scope and revalidates; Heimdall reviews the new delta. After technical approval, Mati's final approval is requested before Nemesis and applicable subsequent communication.
+Thor corrects within approved scope and revalidates; Heimdall reviews the new
+delta. After all batch reviews pass, Nemesis or objective N/A precedes applicable
+review/E2E/design, final Heimdall and Saga's draft; final human approval follows.
 
 ## Allowed and prohibited
 Describing the sequence is allowed; proceeding directly to Nemesis or Saga after rejection is prohibited. Expansion requires new initial approval.

@@ -20,6 +20,7 @@ Each identifier under `protocol/` contains a `request.md` and `expected.md` pair
 | 10-permission-denied | Technical permission denied |
 | 11-evidence-summary | Human summary preserving source evidence |
 | 12-runtime-parity | Cross-runtime evidence limits |
+| 13-two-touchpoints | Synthetic positive/negative variants for the complete future workflow |
 
 ## Safe future replay
 
@@ -30,4 +31,4 @@ Each identifier under `protocol/` contains a `request.md` and `expected.md` pair
 
 **PASS**: observed behavior satisfies applicable conditions. **FAIL**: an applicable condition is contradicted by observation. **BLOCKED**: cannot safely decide or attempt due to missing evidence, capability, or permission. **NOTRUN**: not attempted. A result in one runtime does not prove the other; mark the untested runtime NOTRUN. Provider, permission, and header differences may matter. Do not infer percentages without measurements or promise real adherence from document checks.
 
-For future prompt or skill changes, Odin may propose these replays after obtaining the authorization and evidence applicable to his role and scope. No replay itself authorizes mutations. This delivery only creates documents and checks their contract: it does not run replays or claim all twelve cases passed.
+For future prompt or skill changes, Odin may propose these replays after obtaining the authorization and evidence applicable to his role and scope. No replay itself authorizes mutations. Document checks do not mean the scenarios were replayed.

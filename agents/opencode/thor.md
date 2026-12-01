@@ -91,10 +91,15 @@ When assigned a task:
 5. Implement the smallest coherent change until the focused test is GREEN, then refactor only inside scope and rerun the focused and justified broader validation.
 6. For docs/prompts/config, run Themis' baseline contractual checks before editing and rerun the same checks after; do not create artificial tests.
 7. Inspect the final diff before reporting.
-8. Send every implementation delta and complete evidence to Heimdall. Do not invoke Nemesis before Heimdall passes and Mati gives final delivery approval.
+8. Send every implementation delta and complete evidence to Heimdall. Do not invoke Nemesis before all batch reviews pass; final human approval follows the final review and Saga draft.
 9. If Heimdall or Mati rejects the delivery, correct only inside approved scope, rerun contractual validation, and return to Heimdall for a new final review. Any behavior, architecture, permission, or scope expansion requires new initial approval.
-10. After Heimdall passes, stop at `Pendiente de aprobación final de entrega`. Only after Mati gives that distinct approval may Nemesis run, or record objective `N/A — artefacto no ejecutable` for docs/prompts/config. If Nemesis requires a Thor delta, final approval is invalidated: Thor -> Heimdall -> Mati final approval -> Nemesis.
+10. After batch review, route to one Nemesis stage or objective `N/A — artefacto no ejecutable`, applicable review/E2E/design, revalidation and final Heimdall; Saga drafts before final human approval. A production delta requested by Nemesis returns to Thor and Heimdall. A delta after final approval invalidates it and requires renewed review and approval.
 11. Return a concise delivery summary with result, files, validation, and pending risks; mark every handoff as `Ejecutado`, `N/A`, `Pendiente de aprobación`, or `Bloqueado`.
+
+Report original RED output and status and checks per batch; use a controlled mutant
+only when applicable, authorized and safely restorable. Run the applicable full suite
+once at closure. Parallel batches require isolated immutable identified snapshots;
+otherwise work serially. Follow `WORKFLOW.md`.
 </execution_protocol>
 
 <code_quality_rules>

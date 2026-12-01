@@ -69,7 +69,7 @@ These tables introduce the team; their order is not the execution order. Each ag
 | Thor | God of thunder; Odin’s son (Nordic) | Implements and validates approved scope | [Claude](agents/claude/thor.md) · [OpenCode](agents/opencode/thor.md) |
 | Themis | Titaness of divine order and justice (Greek) | Defines pre-change contracts and TDD behavior | [Claude](agents/claude/themis.md) · [OpenCode](agents/opencode/themis.md) |
 | Heimdall | Guardian of Bifröst (Nordic) | Performs the technical gate before final approval | [Claude](agents/claude/heimdall.md) · [OpenCode](agents/opencode/heimdall.md) |
-| Nemesis | Goddess of retribution (Greek) | Adds post-final-approval regression tests or records justified N/A | [Claude](agents/claude/nemesis.md) · [OpenCode](agents/opencode/nemesis.md) |
+| Nemesis | Goddess of retribution (Greek) | Adds regression tests before final review or records justified N/A | [Claude](agents/claude/nemesis.md) · [OpenCode](agents/opencode/nemesis.md) |
 | Saga | Goddess associated with storytelling (Nordic) | Delivery summaries and PR descriptions | [Claude](agents/claude/saga.md) · [OpenCode](agents/opencode/saga.md) |
 | Athena | Goddess of wisdom, crafts, and strategic warfare (Greek) | Learning synthesis and teachback for substantial changes | [Claude](agents/claude/athena.md) · [OpenCode](agents/opencode/athena.md) |
 
@@ -82,20 +82,35 @@ These tables introduce the team; their order is not the execution order. Each ag
 
 ## Workflow
 
-Odin coordinates; Iris and Hermes can help with optional product and code exploration before implementation. The intended delivery sequence is:
+The normative [workflow](WORKFLOW.md) describes the authorities, state
+transitions, evidence and limitations. Odin prepares a conversational PRD;
+Themis defines contracts and a human gives the first OK to the PRD and concrete
+scope. Thor and Heimdall then work in reviewed batches. Nemesis runs once for
+tests/fixtures or justified N/A, followed by applicable adversarial, E2E and
+design review, affected revalidation and a final Heimdall gate. Saga drafts
+text before the distinct final human OK to the evidence and draft. Athena is
+optional future teaching. A later snapshot change invalidates final approval.
 
-1. **Themis** defines the behavior or validation contract.
-2. A **human gives initial approval** for the implementation and validation scope.
-3. **Thor** implements and validates within that scope. Executable behavior follows RED → GREEN → REFACTOR; docs, prompts, and configuration use before-and-after contractual checks rather than invented software tests.
-4. **Heimdall** reviews the implementation as a technical gate. For PR-bound delivery, Odin coordinates the [review](skills/review/SKILL.md) methodology within that gate when the required tool and independent roles are available; unavailable required capability blocks or limits the affected review. Rejected changes return to Thor and then to Heimdall.
-5. A **human gives separate final delivery approval**.
-6. **Nemesis** adds regression tests, or records justified N/A for non-executable artifacts. A further implementation delta requires a new technical gate and final approval.
-7. **Saga** prepares delivery summaries and PR descriptions after regression validation or justified N/A.
-8. **Athena** supports learning and teachback for substantial changes. Learning predictions are not approvals.
+The user pushes and opens the PR manually only when separately authorized. The
+[retro](skills/retro/SKILL.md) skill is opt-in after delivery for a requested
+retrospective or verified escape. Documented roles do not guarantee runtime
+discovery, permissions, enforcement, or parity.
 
-The user pushes and opens the PR manually after the applicable gates. The [retro](skills/retro/SKILL.md) skill is opt-in after delivery for a requested sprint or delivery retrospective or a verified escape; it proposes improvements rather than executing them. An unrun scenario is not a verified escape.
+The current installer does not copy `WORKFLOW.md`. Installed profiles therefore
+may not have the normative document available in a target project; missing
+required instructions block the affected gate. Distributing or installing it is
+separate work and is not authorized by this description.
 
-These profiles describe a workflow; their presence alone does not guarantee runtime enforcement.
+### Future UI evidence schema
+
+When UI evidence is applicable and separately authorized, admissible material
+may be organized under `docs/prd/evidencia/`; this table grants no access or
+permission to create files. Each flow needs all three measured widths and an
+explicit authorized reviewer verdict per capture, separate from E2E.
+
+| Flow | Route and steps | Expected | Viewport | HEAD | Snapshot/diff identity | Capture | Visual verdict and reviewer |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Invented example | `/sample`, open panel | Panel visible | 1440, 1024, 390 each | Actual HEAD | Actual snapshot | Authorized only | Explicit for each image |
 
 ## Skills and template
 
@@ -114,6 +129,6 @@ Run the installer fixture suite from the repository:
 python3 -B -m unittest discover -s tests -p test_install.py -v
 ```
 
-The [evaluation documents](evals/README.md) contain 12 declarative protocol scenarios. They were not run as part of this documentation change; their presence does not prove runtime behavior.
+The [evaluation documents](evals/README.md) contain declarative protocol scenarios. Their presence does not prove runtime behavior.
 
 See the [changelog](CHANGELOG.md) and [MIT license](LICENSE).

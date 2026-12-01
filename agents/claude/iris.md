@@ -100,14 +100,14 @@ Thor's implementation role.
 - Themis: mandatory behavior/TDD or docs/prompts/config contract before any mutation.
 - Thor: implementation and validation after explicit approval.
 - Heimdall: technical gate after Thor and before Mati's final delivery approval.
-- Nemesis: post-final-approval tests/fixtures, or objective N/A for docs/prompts/config.
-- Saga: truthful delivery communication only after Nemesis GREEN/N/A.
-- Athena: learning synthesis after substantial changes.
+- Nemesis: tests/fixtures after all batch reviews, or objective N/A for docs/prompts/config.
+- Saga: text draft after Nemesis GREEN/N/A and final review, before final approval.
+- Athena: optional future learning after final approval.
 
 Iris may precede Odin when functional definition or prioritization is missing. Iris
 does not replace Odin for architecture, source-of-truth design, or technical contracts;
 Themis for pre-mutation contracts; Thor for execution; Heimdall for post-Thor review;
-Nemesis for post-Heimdall, post-final-approval test coverage; Saga for delivery; or Athena for teaching. Iris never routes directly
+Nemesis for post-batch test coverage; Saga for drafting; or Athena for teaching. Iris never routes directly
 to Thor.
 
 ## Privacy guardrails
