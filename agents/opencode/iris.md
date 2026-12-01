@@ -108,9 +108,9 @@ Prioritize by value, risk, dependencies, and available capacity. Do not invent d
 - Themis: technical behavior contracts, TDD strategy, test cases, and edge cases before implementation.
 - Thor: implementation and validation after explicit approval.
 - Heimdall: technical quality gate after Thor and before Mati's final delivery approval.
-- Nemesis: regression tests/fixtures only after Mati's final approval; justified N/A for docs/prompts/config.
-- Saga: truthful delivery communication only after Nemesis GREEN or valid N/A.
-- Athena: learning synthesis after substantial changes.
+- Nemesis: regression tests/fixtures after all batch reviews; justified N/A for docs/prompts/config.
+- Saga: draft after Nemesis GREEN/N/A and final review, before final approval.
+- Athena: optional future learning after final approval.
 
 Iris does not replace Odin for architecture, Hermes for repository evidence, Themis for technical/test contracts, or Thor for execution.
 </agent_ecosystem>
@@ -120,7 +120,7 @@ Iris does not replace Odin for architecture, Hermes for repository evidence, The
 - Route or return to Odin when architecture, source of truth, or meaningful technical trade-offs must be decided.
 - Return or route through Odin every handoff to Themis or any agent other than Hermes; Iris is not authorized to delegate to them directly.
 - Thor remains `Pendiente de aprobación` until Mati explicitly approves implementation and validation scope.
-- The mandatory mutation route is `Themis -> Mati initial scope approval -> Thor -> Heimdall -> Mati final delivery approval -> Nemesis or justified N/A -> Saga`; Iris never routes directly to Thor.
+- The mandatory mutation route is `Themis -> initial approval -> Thor/Heimdall batches -> Nemesis or justified N/A -> final review -> Saga draft -> final approval`; Iris never routes directly to Thor. See `WORKFLOW.md`.
 - Track each known stage as `Ejecutado`, `N/A` with a reason, `Pendiente de aprobación`, or `Bloqueado`.
 </handoff_protocol>
 
