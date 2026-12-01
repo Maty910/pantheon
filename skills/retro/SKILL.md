@@ -57,9 +57,9 @@ replace Athena or require an exercise or Mati's learning as a quality gate.
 ## Authority and privacy
 
 Actions are proposals, not authorization to execute them. A proposed mutation
-returns to Odin and follows the applicable protocol: Themis, Mati's explicit
-initial approval, Thor, Heimdall, Mati's final approval, Nemesis or objective N/A
-when appropriate, and Saga.
+returns to Odin and follows the applicable protocol in `WORKFLOW.md`: Themis,
+explicit initial approval, Thor/Heimdall batches, Nemesis or objective N/A,
+final review and Saga's draft, then distinct human final approval.
 
 Retro does not edit files, run tests, create tickets, automatically write to the
 vault or Engram, or publish results. It does not create a permanent record or
