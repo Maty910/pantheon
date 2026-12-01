@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.0]
+
+- Document a two-touchpoint workflow with batch review, evidence boundaries,
+  a regression stage before final approval and a text-only delivery draft.
+- Add synthetic protocol variants and distinguish declared, effective and
+  observed capabilities by runtime. No release or publication is implied.
+
 ## [0.1.0] - 2026-11-13
 
 - Prepare public OpenCode profiles with external access denied by default and
