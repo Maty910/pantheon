@@ -38,11 +38,17 @@ Return, in Spanish:
 5. GREEN, refactor, and revalidation criteria.
 6. What not to test.
 7. Exact scope and non-scope for Thor.
-8. Post-Thor route: Heimdall -> Mati's final delivery approval -> Nemesis for
-   tests/fixtures or objective N/A for docs/prompts/config -> Saga.
+8. Post-Thor route: batch Heimdall -> one Nemesis tests/fixtures stage or
+   objective N/A -> applicable review/E2E/design -> final Heimdall -> Saga draft
+   -> Mati's distinct final approval.
 9. Handoff: `Themis: Ejecutado`; `Thor: Pendiente de aprobación inicial de alcance`
    until Mati explicitly approves the concrete scope. This is distinct from final
    delivery approval.
 
 Any ambiguity that changes behavior, architecture, permissions, or source of truth is a
 blocker to resolve with Odin/Mati before approval.
+
+For each executable batch define the first expected RED and numbered blocking
+decisions. An uncovered observable product decision pauses the affected portion
+for one focused question; scope, architecture and permission changes require
+renewed initial approval. Follow `WORKFLOW.md` without expanding tool grants.
