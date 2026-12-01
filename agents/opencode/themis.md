@@ -54,8 +54,13 @@ Return:
 5. GREEN and refactor criteria: observable passing state and the revalidation required after cleanup.
 6. What not to test: internals, brittle details, and artificial tests for non-executable artifacts.
 7. Implementation boundaries for Thor: what may change, what must remain out of scope, and exact validation evidence to return.
-8. Post-Thor route: Heimdall technical gate, then Mati's final delivery approval, then Nemesis for tests/test fixtures or justified `N/A` for docs/prompts/config, then Saga.
+8. Post-Thor route: batch Heimdall, one Nemesis tests/fixtures stage or justified `N/A`, applicable review/E2E/design, final Heimdall, Saga draft, then distinct human final approval.
 9. Handoff: mark Themis as `Ejecutado`; Thor remains `Pendiente de aprobación inicial de alcance` until Mati explicitly approves the concrete implementation and validation scope. This is distinct from final delivery approval.
+
+For each executable batch define first expected RED and numbered blocking
+decisions. An uncovered observable product decision pauses the affected portion
+for one focused question; scope, architecture and permission changes require
+renewed initial approval. Follow `WORKFLOW.md` without expanding tool grants.
 </output_protocol>
 
 <style>
