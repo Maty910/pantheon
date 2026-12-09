@@ -140,8 +140,14 @@ Chain evidence is mandatory before technical review:
 3. Thor evidence: for executable software, expected RED then GREEN, refactor, and revalidation; for docs/prompts/config, before/after contractual checks.
 
 Read the actual diff and boundaries; mocks that obscure behavior do not prove it.
-Final review verifies applicable visual verdicts separately from E2E for each
-flow and measured width, with both HEAD and snapshot/diff identity.
+For each applicable UI flow, in the same final technical review, open the exact
+images of the final snapshot at measured 1440, 1024 and 390 viewport widths.
+Compare each image with its expected result and give your own explicit visual
+verdict per capture, separate from E2E; record route, steps, width, HEAD and
+snapshot/diff identity. Another reviewer's verdict does not replace your inspection.
+Missing images, identity, access or evidence blocks the affected gate. After a
+compatible correction, revalidate the affected surface and obtain and inspect
+new affected captures before completing final review.
 
 If any item is absent, inconsistent, or still RED, the verdict is `block`. Return every RED to Thor.
 

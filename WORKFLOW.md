@@ -25,8 +25,10 @@ review, optionally alongside an OK request; do not wait for an answer or
 `salto` before requesting the OK. Predictions, `salto` and ambiguous signals
 are not explicit approvals and cannot authorize work.
 
-The first human OK explicitly covers the PRD, concrete implementation and
-validation scope, and compatible batches/deltas. Themis prepares the applicable
+After the conversational PRD and Themis contract, one explicit contextual human
+OK in chat covers the PRD, concrete implementation and validation scope and
+compatible batches/deltas; do not repeat it for Thor delegation. Direct and delegated Thor
+invocations both require this gate. Themis prepares the applicable
 contract and first expected RED for each executable batch, with numbered,
 blocking decisions; non-executable changes use before/after contractual checks,
 not artificial tests. A newly encountered observable product decision not covered
@@ -87,6 +89,14 @@ A checkpoint links session, snapshot identity and state. After a rate limit,
 resume the same session only when that identity is verifiable; do not invent a
 replacement. Prioritize review and evidence over speculative parallelism.
 
+Thor reuses the assigned worktree; creating or switching to another requires
+explicit approval of the operation, canonical paths and effects, plus effective
+permission. Before work, establish canonical root, branch, HEAD, access to Git
+metadata including shared metadata, external dependencies, validation side
+effects and non-interference with the main checkout. Missing necessary authority
+or evidence blocks the affected operation. This policy grants no general access,
+and prompt instructions do not prove runtime enforcement.
+
 After all batches, run one Nemesis stage, restricted to tests and fixtures, or
 record an objective N/A for non-executable artifacts. Then perform applicable
 adversarial review and real E2E, followed by authorized design auditors when
@@ -108,11 +118,15 @@ and authorized. Do not manually activate manual-only skills or simulate hooks.
 
 For applicable UI work, capture each flow at measured 1440, 1024 and 390 viewport
 widths. Each capture includes route, steps, expected result, HEAD and a distinct
-snapshot/diff identity. The operator captures; an authorized reviewer inspects
-each image and supplies an explicit visual verdict separate from E2E. Heimdall
-checks both. Missing a width, verdict, reviewer, or permission is BLOCKED or
-NOTRUN as appropriate, never a pass; matching HEAD alone does not identify a
-dirty diff. A synthetic case is not real E2E. No applicable UI is justified N/A.
+snapshot/diff identity. The operator captures; Heimdall itself opens each exact
+final-snapshot image in the same final technical review, compares it with the
+expected result and supplies its own explicit visual verdict per capture,
+separate from E2E. Another reviewer's verdict is not a substitute. Missing a
+width, image, identity, evidence, access or permission blocks the affected gate
+or is NOTRUN as appropriate, never a pass; matching HEAD alone does not identify
+a dirty diff. After compatible corrections, revalidate the affected surface and
+obtain and inspect new affected captures. A synthetic case is not real E2E. No
+applicable UI is justified N/A.
 
 README's future evidence table is a schema for admissible material only, not
 permission to create a directory, PRD, screenshots, or publish any artifact.
