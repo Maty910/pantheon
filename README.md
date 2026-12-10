@@ -82,19 +82,73 @@ These tables introduce the team; their order is not the execution order. Each ag
 
 ## Workflow
 
-The normative [workflow](WORKFLOW.md) describes the authorities, state
-transitions, evidence and limitations. Odin prepares a conversational PRD;
-Themis defines contracts and a human gives the first OK to the PRD and concrete
-scope. Thor and Heimdall then work in reviewed batches. Nemesis runs once for
-tests/fixtures or justified N/A, followed by applicable adversarial, E2E and
-design review, affected revalidation and a final Heimdall gate. Saga drafts
-text before the distinct final human OK to the evidence and draft. Athena is
-optional future teaching. A later snapshot change invalidates final approval.
+The normative [workflow](WORKFLOW.md) describes the intended authorities, state
+transitions, evidence and limitations.
+
+### Session architecture
+
+Each session for a project has one chat; a project may have multiple independent
+sessions. This map shows coordination relationships, **not execution order**;
+the sub-orchestrator is read-only and optional. If nested delegation is not
+verified, Odin dispatches directly while the sub-orchestrator, when used,
+continues coordinating read-only.
+
+```mermaid
+flowchart LR
+  M[Mati] <--> O[Odin: project session and chat]
+  O <--> S[Read-only sub-orchestrator: child session]
+  subgraph Agents[Specialized agents]
+    direction TB
+    D[Iris and Hermes: discovery]
+    T[Themis: contract]
+    X[Thor: execution]
+    H[Heimdall: review]
+    N[Nemesis: regression]
+    G[Saga: draft]
+    A[Athena: optional teaching]
+  end
+  S --> D & T & X & H & N & G & A
+```
+
+### Delivery workflow
+
+Iris and Hermes participate when needed. Parallel Thor batches require the
+isolation, authorization and review conditions in the normative workflow;
+otherwise execution is serial.
+
+```mermaid
+flowchart TD
+  D[Optional Iris and Hermes: discovery] --> P[Odin: conversational PRD]
+  P --> T[Themis: contract]
+  T --> O{Mati: initial OK}
+  O --> X[Thor: up to two isolated batches when permitted]
+  X --> H[Heimdall: review each batch]
+  H -->|compatible correction or next batch| X
+  H -->|all pass| I[Integration and integration review when applicable]
+  I --> N[Nemesis: one stage or justified N/A]
+  N -->|compatible production correction| C[Thor correction and Heimdall re-review]
+  N -->|GREEN or N/A| V[Adversarial, E2E and visual review when applicable]
+  V --> R[Consolidate and revalidate affected changes]
+  R --> F[Heimdall: final review]
+  F -->|compatible correction| C
+  F -->|pass| S[Saga: draft]
+  S --> K{Mati: final OK for snapshot and draft}
+  K -->|compatible correction| C
+  K -->|approved| A[Optional Athena teaching]
+  C --> Q[Resume pending stage or revalidate affected work]
+```
+
+Corrections originating in Nemesis resume that same stage after re-review, not
+an automatic second Nemesis stage. A later snapshot change invalidates final
+approval: revalidate affected work, repeat applicable technical review and obtain
+a new final OK.
 
 The user pushes and opens the PR manually only when separately authorized. The
 [retro](skills/retro/SKILL.md) skill is opt-in after delivery for a requested
 retrospective or verified escape. Documented roles do not guarantee runtime
-discovery, permissions, enforcement, or parity.
+discovery, permissions, enforcement, or parity. OpenCode Desktop is the first
+target for future verification; Claude Code CLI and the Code tab in Claude
+Desktop require separate future checks.
 
 The current installer does not copy `WORKFLOW.md`. Installed profiles therefore
 may not have the normative document available in a target project; missing
