@@ -6,6 +6,18 @@ or this document does not prove that a runtime can discover or enforce it. Apply
 the current task's actual instructions, authorization and effective permissions.
 Nothing here grants tools, access, persistence, publication, or execution.
 
+## Session coordination
+
+The intended model uses one chat per project session, not a global hub. A project
+may have multiple independent sessions. Keep sessions, their context and
+evidence isolated; do not transfer authority or assume shared state across them.
+Odin may coordinate through an optional read-only sub-orchestrator in a child
+session. Nested delegation is used only when the required runtime capability
+and permissions are verified;
+otherwise Odin dispatches the specialized agents directly while the
+sub-orchestrator, when used, continues coordinating read-only. Neither it nor
+its topology changes agent authority or approval gates.
+
 ## Authorities and two human touchpoints
 
 Odin is a read-only coordinator and conceptual PRD author. He develops the PRD
@@ -40,31 +52,35 @@ agent's pass nor silence constitutes human approval.
 
 ```mermaid
 flowchart TD
-  A[Odin: conversational PRD and discovery] --> B[Themis: contracts and decisions]
+  A[Odin: conversational PRD; Iris and Hermes when needed] --> B[Themis: contracts and decisions]
   B --> C{Human: initial OK}
-  C -->|approved scope| D[Thor batch and validation]
-  D --> E[Heimdall batch review]
+  C -->|approved scope| D[Thor batches and validation; up to two when permitted]
+  D --> E[Heimdall review per batch]
   E -->|rejected, compatible correction| D
   E -->|next batch| D
-  E -->|all batches pass| F[Nemesis once: tests or justified N/A]
-  F -->|production delta needed| D
-  F -->|GREEN or N/A| G[Adversarial review, E2E, authorized design audit]
+  E -->|all batches pass| Z[Integration and integration review when applicable]
+  Z --> F[Nemesis once: tests or justified N/A]
+  F -->|compatible production correction| M[Thor correction and Heimdall re-review]
+  F -->|GREEN or N/A| G[Adversarial review, E2E and authorized design audit when applicable]
   G --> H[Consolidate and revalidate affected changes]
   H --> I[Heimdall final review]
-  I -->|correction| D
+  I -->|compatible correction| M
   I -->|pass| J[Saga: draft as text]
   J --> K{Human: final OK for snapshot and draft}
-  K -->|rejected, compatible correction| D
+  K -->|rejected, compatible correction| M
   K -->|approved| L[Optional future Athena]
+  M --> Q[Resume pending stage or revalidate affected work]
 ```
 
 Missing required evidence or capability blocks the affected gate; unattempted
 checks are NOTRUN. A change to the approved final snapshot invalidates final OK:
 revalidate the affected surface, repeat applicable technical review and obtain
 a new final OK. A rejected batch returns to Thor and Heimdall. If Nemesis needs
-production changes, return those to Thor and Heimdall; Nemesis continues only
-after the corrected material is review-ready. Do not fabricate another stage
-or treat an unresolved RED as GREEN.
+production changes, return those to Thor and Heimdall; the same Nemesis stage
+continues only after the corrected material is review-ready. After compatible
+correction and re-review, resume the pending stage or revalidate affected work;
+do not automatically start another Nemesis stage or treat an unresolved RED as
+GREEN.
 
 ## Batch execution and review
 
@@ -82,9 +98,16 @@ credit mocks that hide the behavior under review. Every production delta returns
 to Thor and Heimdall. If review finds scope, architecture or permission expansion,
 stop that part for renewed approval.
 
-Thor batch N+1 and Heimdall batch N may overlap only on isolated, immutable,
-identifiable snapshots (for example, an authorized archive when viable) and
-only with actual capacity and permissions. Otherwise use the safe serial path.
+Up to two Thor writers may work concurrently only on non-overlapping scopes in
+distinct canonical worktrees, with verified capacity, effective permissions and
+explicit authorization for the worktrees, their base, destination and effects.
+The canonical paths, base, destination and effects must also be verifiable.
+Use isolated, immutable, identifiable snapshots for each batch and its review.
+Heimdall reviews each batch; where concurrent work is integrated, review the
+integrated result before the single Nemesis stage. If any condition is missing,
+use the safe serial path. Thor batch N+1 and Heimdall batch N may also overlap
+only on isolated, immutable, identifiable snapshots (for example, an authorized
+archive when viable) and only with actual capacity and permissions.
 A checkpoint links session, snapshot identity and state. After a rate limit,
 resume the same session only when that identity is verifiable; do not invent a
 replacement. Prioritize review and evidence over speculative parallelism.
@@ -149,6 +172,9 @@ Report for each runtime separately: capabilities declared by profiles, effective
 permissions actually established, and execution observed. Document checks
 prove neither runtime behavior nor parity. Do not infer Claude behavior from
 OpenCode or vice versa, bypass denied capabilities, install tools, or broaden
-permissions. Report PASS, FAIL, BLOCKED or NOTRUN per check and runtime with
+permissions. OpenCode Desktop is the first target for future verification;
+Claude Code CLI and the Code tab in Claude Desktop require separate future
+checks. This is a target design, not a claim that these capabilities are present.
+Report PASS, FAIL, BLOCKED or NOTRUN per check and runtime with
 real evidence; N/A requires a reason. The selected repository's accessible
 instructions and authorized validation scope remain binding.
