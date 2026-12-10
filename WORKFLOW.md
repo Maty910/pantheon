@@ -8,15 +8,20 @@ Nothing here grants tools, access, persistence, publication, or execution.
 
 ## Session coordination
 
-The intended model uses one chat per project session, not a global hub. A project
-may have multiple independent sessions. Keep sessions, their context and
-evidence isolated; do not transfer authority or assume shared state across them.
-Odin may coordinate through an optional read-only sub-orchestrator in a child
-session. Nested delegation is used only when the required runtime capability
-and permissions are verified;
-otherwise Odin dispatches the specialized agents directly while the
-sub-orchestrator, when used, continues coordinating read-only. Neither it nor
-its topology changes agent authority or approval gates.
+Odin is the primary conversational agent. The intended model uses one
+conversation per logical project session, not a global hub; a project may have
+multiple independent sessions. Keep project, session and snapshot evidence
+isolated; do not transfer authority or human OKs or assume shared state.
+
+An optional read-only Orchestration session is an internal technical role, not
+a god or an installed-by-default profile. Two paths remain to be verified: an
+authorized child session with effective nested delegation, or a separate
+session linked through session or dispatcher mechanisms actually exposed and
+authorized. Odin may dispatch directly only when permitted; that fallback does
+not by itself establish a pilot PASS. PASS requires separate coordination and
+one aggregated notification (delivery or decision), without individual worker
+notifications or results interrupting the primary session; all other applicable
+criteria still apply. Neither path changes agent authority or approval gates.
 
 ## Authorities and two human touchpoints
 
