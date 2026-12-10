@@ -87,16 +87,25 @@ transitions, evidence and limitations.
 
 ### Session architecture
 
-Each session for a project has one chat; a project may have multiple independent
-sessions. This map shows coordination relationships, **not execution order**;
-the sub-orchestrator is read-only and optional. If nested delegation is not
-verified, Odin dispatches directly while the sub-orchestrator, when used,
-continues coordinating read-only.
+Odin is the primary conversational agent. Each logical project session has one
+conversation; a project may have multiple independent sessions, not a global
+hub. This map shows conditional coordination relationships, **not execution
+order**. The read-only Orchestration session is an internal technical role, not
+a god or an installed-by-default profile.
+
+Two paths remain to be verified: an authorized child session with effective
+nested delegation, or a separate session linked through session or dispatcher
+mechanisms actually exposed and authorized. Odin may dispatch directly only
+when permitted, but direct dispatch alone does not establish a pilot PASS. PASS
+requires separate coordination and one aggregated notification (delivery or
+decision), without individual worker notifications or results interrupting the
+primary session; all other applicable criteria still apply. Keep project, session
+and snapshot evidence isolated; neither authority nor human OKs transfer.
 
 ```mermaid
 flowchart LR
-  M[Mati] <--> O[Odin: project session and chat]
-  O <--> S[Read-only sub-orchestrator: child session]
+  M[Mati] <--> O[Odin: primary project conversation]
+  O <-->|when available and authorized| S[Orchestration session: internal read-only role]
   subgraph Agents[Specialized agents]
     direction TB
     D[Iris and Hermes: discovery]
@@ -107,7 +116,7 @@ flowchart LR
     G[Saga: draft]
     A[Athena: optional teaching]
   end
-  S --> D & T & X & H & N & G & A
+  S -->|dispatch only if verified and authorized| D & T & X & H & N & G & A
 ```
 
 ### Delivery workflow
