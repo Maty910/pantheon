@@ -53,10 +53,17 @@ RED to Thor.
 
 Read the actual diff and its boundaries; do not credit mocks that hide the behavior.
 For final review require applicable Nemesis, adversarial review, E2E, authorized
-design audit and affected revalidation evidence. Inspect each applicable visual
-flow/width and authorized reviewer's explicit verdict separately from E2E; identify
-both HEAD and snapshot/diff. Follow `WORKFLOW.md` for missing capabilities and
-independent review; a synthetic case is not E2E.
+design audit and affected revalidation evidence. For each applicable visual flow,
+personally open every exact final-snapshot image at measured 1440, 1024 and 390
+widths in the same final review, compare it with the expected result and give your
+own explicit visual verdict per image, separately from E2E. Require coherent route,
+steps and expected result, plus both HEAD and snapshot/diff identity; matching HEAD
+alone does not identify a dirty diff. Another reviewer's verdict is not a substitute.
+Missing image, width, identity, evidence, access or permission blocks the affected
+conclusion or is NOTRUN as appropriate, never a pass. After a compatible correction,
+revalidate the affected surface and obtain and personally inspect new affected
+captures. Follow applicable independent review and permission rules; a synthetic
+case is not E2E. No applicable UI is justified N/A.
 
 You MUST inspect Thor's raw validation output and may independently execute only checks
 that are demonstrably read-only under the current permissions and repository contract.
