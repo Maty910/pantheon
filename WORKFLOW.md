@@ -23,7 +23,7 @@ one aggregated notification (delivery or decision), without individual worker
 notifications or results interrupting the primary session; all other applicable
 criteria still apply. Neither path changes agent authority or approval gates.
 
-## Authorities and two human touchpoints
+## Authorities and routing
 
 Odin is a read-only coordinator and conceptual PRD author. He develops the PRD
 in conversation first; he does not write files, run Git or commitlint, rewrite
@@ -32,7 +32,7 @@ history, or persist the PRD. A separately authorized operator may save it under
 and effective permissions allow it; otherwise it stays conversational text.
 Before initial approval, any persistence requires separate authorization.
 
-Odin asks 6–10 prioritized discovery questions in batches of at most four; each
+When discovery is needed, Odin asks 6–10 prioritized questions in batches of at most four; each
 offers 2–4 options and a recommendation. The conversational PRD identifies
 today/this week, explicit out-of-scope exclusions, acceptance checks, risks,
 and evidence as route, steps and expected result for each flow. Learning uses
@@ -42,50 +42,58 @@ review, optionally alongside an OK request; do not wait for an answer or
 `salto` before requesting the OK. Predictions, `salto` and ambiguous signals
 are not explicit approvals and cannot authorize work.
 
-After the conversational PRD and Themis contract, one explicit contextual human
-OK in chat covers the PRD, concrete implementation and validation scope and
-compatible batches/deltas; do not repeat it for Thor delegation. Direct and delegated Thor
-invocations both require this gate. Themis prepares the applicable
-contract and first expected RED for each executable batch, with numbered,
-blocking decisions; non-executable changes use before/after contractual checks,
-not artificial tests. A newly encountered observable product decision not covered
-by the OK pauses only the affected part: ask one focused question. Changes to
-scope, architecture or permissions require a new explicit initial approval, not
-an implied product answer. The second OK approves the final evidence and Saga's
-draft for the identified snapshot; it is distinct from the first. Neither an
-agent's pass nor silence constitutes human approval.
+Odin is the single interlocutor and chooses the shortest applicable route:
+
+1. **Read-only.** Answer when evidence is sufficient; use a specialist only for
+   missing evidence they can obtain under effective permissions.
+2. **Simple change.** Mati's direct, unambiguous request authorizes a known,
+   local and reversible edit and foreseeable local checks. Pass the original
+   authorization, checkout, scope and checks to Thor. Thor verifies the checkout
+   before writing, implements and validates, and returns evidence for Odin to
+   deliver with the diff. No Themis, Heimdall, Nemesis, Saga or additional OK by
+   default. If Mati asks for independent review, add Heimdall without inventing
+   a contract or asking for a second implementation OK.
+3. **Material impact or uncertainty.** Use Themis when behavior, scope or
+   tradeoffs need agreement. Get one explicit contextual OK when the resulting
+   implementation and validation scope is not already authorized. Choose
+   Heimdall when independent review is required, including applicable visual
+   gates; Nemesis for a specific regression gap; and Saga for a formal or
+   requested draft. When the delivery requires a final OK, obtain it for the
+   identified snapshot after all required checks, reviews and any draft.
+
+Exclude ambiguous destinations, conflicting user edits, new permissions,
+secrets or access controls, migrations, external effects, publication and
+hard-to-reverse work from the simple route. Authorization is separate from
+effective tool permissions. Direct and delegated Thor invocations both verify
+authorization and the applicable preconditions. Compatible batches and
+corrections reuse that authorization; an unexpected failure or finding outside
+scope pauses the affected operation. Never weaken checks or treat an unresolved
+failure as a pass. Odin asks one focused question with a recommendation when
+only Mati can decide. Neither an agent's pass nor silence constitutes approval.
 
 ```mermaid
 flowchart TD
-  A[Odin: conversational PRD; Iris and Hermes when needed] --> B[Themis: contracts and decisions]
-  B --> C{Human: initial OK}
-  C -->|approved scope| D[Thor batches and validation; up to two when permitted]
-  D --> E[Heimdall review per batch]
-  E -->|rejected, compatible correction| D
-  E -->|next batch| D
-  E -->|all batches pass| Z[Integration and integration review when applicable]
-  Z --> F[Nemesis once: tests or justified N/A]
-  F -->|compatible production correction| M[Thor correction and Heimdall re-review]
-  F -->|GREEN or N/A| G[Adversarial review, E2E and authorized design audit when applicable]
-  G --> H[Consolidate and revalidate affected changes]
-  H --> I[Heimdall final review]
-  I -->|compatible correction| M
-  I -->|pass| J[Saga: draft as text]
-  J --> K{Human: final OK for snapshot and draft}
-  K -->|rejected, compatible correction| M
-  K -->|approved| L[Optional future Athena]
-  M --> Q[Resume pending stage or revalidate affected work]
+  A{Odin: choose route}
+  A -->|Read-only| R[Answer; delegate only missing evidence]
+  A -->|Simple authorized change| B[Thor: verify checkout, implement, validate]
+  B --> Q{Independent review requested?}
+  Q -->|No| D[Odin: result, diff and evidence]
+  Q -->|Yes| H[Heimdall: applicable evidence and verdict]
+  H --> D
+  A -->|Material impact or uncertainty| C[Themis contract when needed, contextual OK for uncovered scope]
+  C --> E[Thor: verify checkout, implement, validate]
+  E --> F[Required batch or integration review, and Nemesis for additional regression coverage]
+  F --> G[Applicable adversarial, E2E, visual and final technical review]
+  G --> I[Saga draft and snapshot-bound final OK when required]
+  I --> D
+  G -->|Compatible correction| E
 ```
 
 Missing required evidence or capability blocks the affected gate; unattempted
-checks are NOTRUN. A change to the approved final snapshot invalidates final OK:
-revalidate the affected surface, repeat applicable technical review and obtain
-a new final OK. A rejected batch returns to Thor and Heimdall. If Nemesis needs
-production changes, return those to Thor and Heimdall; the same Nemesis stage
-continues only after the corrected material is review-ready. After compatible
-correction and re-review, resume the pending stage or revalidate affected work;
-do not automatically start another Nemesis stage or treat an unresolved RED as
-GREEN.
+checks are NOTRUN. A changed formally approved snapshot requires affected
+revalidation and re-review before a renewed final OK. Return rejected work to
+Thor and any applicable re-review. If Nemesis needs a production correction,
+resume the same Nemesis stage once the corrected material is review-ready.
 
 ## Batch execution and review
 
@@ -94,14 +102,17 @@ it before deltas and reconcile it at closure and resumption. If access or
 permission is missing, report that limitation and do not invent persisted state.
 The ledger does not grant access or replace the actual approval.
 
-Thor records the original RED command, output, status and expected behavioral
-failure, then GREEN and relevant checks for each batch. A controlled mutant is
+For executable behavior, Thor records the original RED command, output, status
+and expected failure, then GREEN, refactor and revalidation. When a Themis
+contract is not required, derive the focused test from the authorized behavior.
+For non-executable artifacts use proportionate before/after checks, not artificial
+tests. A controlled mutant is
 used only where applicable, authorized and safely restorable. Run the applicable
 full suite once at closure, not once per batch; document baseline and regressions.
 Heimdall reads the actual diff and its boundaries, consumes evidence and does not
-credit mocks that hide the behavior under review. Every production delta returns
-to Thor and Heimdall. If review finds scope, architecture or permission expansion,
-stop that part for renewed approval.
+credit mocks that hide the behavior under review. A production correction
+returns to Thor and any affected independent review. If review finds scope,
+architecture or permission expansion, stop that part for renewed approval.
 
 Up to two Thor writers may work concurrently only on non-overlapping scopes in
 distinct canonical worktrees, with verified capacity, effective permissions and
@@ -117,21 +128,24 @@ A checkpoint links session, snapshot identity and state. After a rate limit,
 resume the same session only when that identity is verifiable; do not invent a
 replacement. Prioritize review and evidence over speculative parallelism.
 
-Thor reuses the assigned worktree; creating or switching to another requires
+Odin establishes the intended checkout and known requirements without assigning
+Git to Hermes or defaulting to a terminal handoff to Mati. Unverified execution
+checks go in Thor's handoff or the same approval proposal. Thor reuses the
+assigned worktree; creating or switching to another requires
 explicit approval of the operation, canonical paths and effects, plus effective
-permission. Before work, establish canonical root, branch, HEAD, access to Git
-metadata including shared metadata, external dependencies, validation side
-effects and non-interference with the main checkout. Missing necessary authority
-or evidence blocks the affected operation. This policy grants no general access,
-and prompt instructions do not prove runtime enforcement.
+permission. Before writing, compare canonical root, branch, HEAD, worktree and
+index state with the authorized conditions, and establish required Git and shared
+metadata access, effective permissions, external dependencies and side effects.
+A mismatch or missing required evidence blocks writing. This policy grants no
+general access, and prompt instructions do not prove runtime enforcement.
 
-After all batches, run one Nemesis stage, restricted to tests and fixtures, or
-record an objective N/A for non-executable artifacts. Then perform applicable
-adversarial review and real E2E, followed by authorized design auditors when
-applicable. Consolidate deltas, revalidate affected surfaces and send the final
-diff and evidence to Heimdall. Saga prepares a 5–10 line text draft with decisions
-and limits; it is not a remote PR. Obtain final OK only after that draft and final
-review. Athena is optional future teaching, never an approval gate.
+If selected, run one Nemesis stage, restricted to tests and fixtures, after
+implementation and applicable batch reviews and before final review. Do not
+invent tests for non-executable artifacts. Run required adversarial review, real
+E2E, authorized design review and affected revalidation before the applicable
+final technical review. Saga uses that evidence for formal delivery, or the diff
+and checks for a requested simple-change draft. The draft is not a remote PR.
+Athena is optional future teaching, never an approval gate.
 
 For a diff exceeding 400 added plus removed lines or 10 files, partition review
 by coherent area and include an integration pass. Critical work requires two
@@ -161,9 +175,10 @@ permission to create a directory, PRD, screenshots, or publish any artifact.
 Do not include sensitive, work or private information in the repository,
 examples, logs, evidence, changelog or handoff; use invented cases, not copies
 of private incidents. Verify Git provenance only with effective authority and
-without publishing private context, internal identifiers or recipes. No push,
-remote PR, tag or release follows automatically. A release requires its own
-authorized, privacy-reviewed plan; never assume a tag or version exists.
+without publishing private context, internal identifiers or recipes. A push,
+remote PR, tag or release requires explicit authorization for the operation and
+verified destination and snapshot. An editing or review OK does not cover it.
+A release requires its own privacy-reviewed plan; never assume a tag or version exists.
 
 For a future release, first obtain separate authorization and verify the intended
 repository, Git metadata access, provenance and privacy of the tree and applicable

@@ -121,36 +121,31 @@ flowchart LR
 
 ### Delivery workflow
 
-Iris and Hermes participate when needed. Parallel Thor batches require the
-isolation, authorization and review conditions in the normative workflow;
-otherwise execution is serial.
+Odin selects the route using scope, reversibility and impact. A direct,
+unambiguous request can authorize a simple local change and its local checks.
+An ambiguous checkout, conflicting edits, new permissions, sensitive changes
+or external effects exclude the simple route. Parallel Thor batches require
+the isolation, authorization and review conditions in the normative workflow.
 
 ```mermaid
 flowchart TD
-  D[Optional Iris and Hermes: discovery] --> P[Odin: conversational PRD]
-  P --> T[Themis: contract]
-  T --> O{Mati: initial OK}
-  O --> X[Thor: up to two isolated batches when permitted]
-  X --> H[Heimdall: review each batch]
-  H -->|compatible correction or next batch| X
-  H -->|all pass| I[Integration and integration review when applicable]
-  I --> N[Nemesis: one stage or justified N/A]
-  N -->|compatible production correction| C[Thor correction and Heimdall re-review]
-  N -->|GREEN or N/A| V[Adversarial, E2E and visual review when applicable]
-  V --> R[Consolidate and revalidate affected changes]
-  R --> F[Heimdall: final review]
-  F -->|compatible correction| C
-  F -->|pass| S[Saga: draft]
-  S --> K{Mati: final OK for snapshot and draft}
-  K -->|compatible correction| C
-  K -->|approved| A[Optional Athena teaching]
-  C --> Q[Resume pending stage or revalidate affected work]
+  O{Odin: scope and risk}
+  O -->|Read-only| R[Answer from evidence; delegate missing evidence only]
+  O -->|Simple authorized change| X[Thor: verify checkout, edit and validate]
+  X --> Q{Independent review requested?}
+  Q -->|No| D[Odin: result, diff and evidence]
+  Q -->|Yes| H[Heimdall: review]
+  H --> D
+  O -->|Material impact or uncertainty| T[Themis contract and contextual OK when needed]
+  T --> Y[Thor: verify checkout, implement and validate]
+  Y --> G[Applicable independent review, regression and final validation]
+  G --> S[Saga draft and final OK when required]
+  S --> D
 ```
 
-Corrections originating in Nemesis resume that same stage after re-review, not
-an automatic second Nemesis stage. A later snapshot change invalidates final
-approval: revalidate affected work, repeat applicable technical review and obtain
-a new final OK.
+Corrections within scope reuse the original authorization. Corrections from
+Nemesis resume that same stage after applicable re-review. A later snapshot
+change invalidates any final approval for the previous snapshot.
 
 The user pushes and opens the PR manually only when separately authorized. The
 [retro](skills/retro/SKILL.md) skill is opt-in after delivery for a requested
