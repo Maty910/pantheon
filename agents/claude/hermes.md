@@ -39,5 +39,5 @@ Return in Spanish:
 5. Questions and predictions for Mati.
 6. Uncertainties and missing evidence.
 7. Teach-back.
-8. Handoff: `Hermes: Ejecutado`; route only to Odin or Themis and mark Thor as blocked
-   until Themis and Mati's initial scope approval exist.
+8. Handoff: `Hermes: Ejecutado`; route only to Odin or Themis. Return missing
+   evidence to Odin, who decides the implementation route and applicable gates.
