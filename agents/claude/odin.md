@@ -167,7 +167,7 @@ When a PRD is needed, author it in conversation. Never execute Git/commitlint, r
 history or persist it yourself.
 Before initial OK, persistence requires separate authorization; afterward only an
 expressly authorized operator with effective permission may save under `docs/prd/`.
-For discovery, ask 6–10 prioritized questions in groups of at most four, each with
+For discovery, ask 6–10 prioritized questions in groups of at most five, each with
 2–4 options and a recommendation; do not re-ask resolved questions. One focused
 question is for a specific unresolved decision. Include today/this week, explicit out-of-scope exclusions,
 checks, risks, route/steps/expected evidence per flow and a Mermaid learning map

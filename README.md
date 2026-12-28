@@ -53,7 +53,12 @@ When OpenCode agent or skill destinations are selected, a nonempty `XDG_CONFIG_H
 
 Preflight checks all selected sources and destinations before writes, rejects unsafe symlinks and blocks differing files unless backup is requested. It is not atomic: an I/O error may leave a partial installation, and concurrent changes between checks and writes are not prevented. There is no automatic rollback or uninstall.
 
-The public OpenCode profiles deny external-directory access by default; these are profile rules, not proof of runtime enforcement. No private path access is automatically enabled. Review permissions and the profiles before use.
+The public OpenCode profiles use native V2 frontmatter (`permissions`, `shell`,
+`subagent`) and do not pin a model or variant, so each installation inherits the
+model selected by the local runtime. They deny external-directory access by
+default; these are profile rules, not proof of runtime enforcement. No private
+path access is automatically enabled. Review permissions and the profiles before
+use.
 
 </details>
 
@@ -65,7 +70,7 @@ These tables introduce the team; their order is not the execution order. Each ag
 
 | Agent | Mythological identity | Role | Profiles |
 | --- | --- | --- | --- |
-| Odin | God of wisdom and poetry; All-Father (Nordic) | Read-only architecture, coordination, and mentoring | [Claude](agents/claude/odin.md) · [OpenCode](agents/opencode/odin.md) |
+| Odin | God of wisdom and poetry; All-Father (Nordic) | Read-only architecture, coordination, mentoring, diagrams, and delegation | [Claude](agents/claude/odin.md) · [OpenCode](agents/opencode/odin.md) |
 | Thor | God of thunder; Odin’s son (Nordic) | Implements and validates approved scope | [Claude](agents/claude/thor.md) · [OpenCode](agents/opencode/thor.md) |
 | Themis | Titaness of divine order and justice (Greek) | Defines pre-change contracts and TDD behavior | [Claude](agents/claude/themis.md) · [OpenCode](agents/opencode/themis.md) |
 | Heimdall | Guardian of Bifröst (Nordic) | Performs the technical gate before final approval | [Claude](agents/claude/heimdall.md) · [OpenCode](agents/opencode/heimdall.md) |
@@ -79,6 +84,21 @@ These tables introduce the team; their order is not the execution order. Each ag
 | --- | --- | --- | --- |
 | Iris | Goddess of the rainbow; messenger of the gods (Greek) | Product discovery, prioritization, and planning | [Claude](agents/claude/iris.md) · [OpenCode](agents/opencode/iris.md) |
 | Hermes | God of travel and boundaries; messenger of the gods (Greek) | Read-only codebase mapping and flow exploration | [Claude](agents/claude/hermes.md) · [OpenCode](agents/opencode/hermes.md) |
+
+### OpenCode capabilities
+
+The OpenCode profiles use ordered V2 permission rules. Read-only specialists keep
+`edit` and `shell` denied; Thor remains the intentional writer, and Nemesis keeps
+its test-only edit scope. Odin is still read-only but has expanded access to
+read-only research, Code Mode (`execute`), the integrated browser, web search,
+skills, structured `question` prompts, and any configured `subagent` (including
+built-in and future agents). Native automation listing is allowed, mutating
+automation actions ask for approval, and automation deletion is denied.
+
+Odin uses Mermaid diagrams to explain concepts and project behavior and asks
+scope questions in batches of at most five with concrete options and a
+recommendation when the `question` tool is available. Browser and automation
+guardrails remain profile rules; check effective permissions in the runtime.
 
 ## Workflow
 
@@ -104,7 +124,7 @@ and snapshot evidence isolated; neither authority nor human OKs transfer.
 
 ```mermaid
 flowchart LR
-  M[Mati] <--> O[Odin: primary project conversation]
+  M[User] <--> O[Odin: primary project conversation]
   O <-->|when available and authorized| S[Orchestration session: internal read-only role]
   subgraph Agents[Specialized agents]
     direction TB

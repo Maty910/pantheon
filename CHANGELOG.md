@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+- Migrate the OpenCode agent profiles to native V2 `permissions` arrays using
+  `shell` and `subagent`, and remove pinned `model`/`variant` fields so each
+  installation inherits its local model selection.
+- Expand Odin's read-only capabilities with Code Mode (`execute`), the
+  integrated browser, web search, skills, structured `question` prompts, and
+  invocation of any configured subagent, including built-in and future agents.
+  Native automation listing is allowed, mutating automation actions ask for
+  approval, deletion is denied, and `edit`/`shell` remain denied.
+- Add Mermaid explanation guidance and batches of up to five structured
+  questions to Odin, and port Thor's generic OpenCode V2 execution contract.
+- Remove personal data and project-specific paths from the touched OpenCode
+  profiles, and document the expanded capabilities and release boundary.
+- Add agent contract tests for native V2 frontmatter, required permissions,
+  read-only boundaries, and absence of personal data in OpenCode profiles.
+
 ## [0.2.0]
 
 - Document a two-touchpoint workflow with batch review, evidence boundaries,
