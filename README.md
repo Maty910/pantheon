@@ -55,7 +55,12 @@ Preflight checks all selected sources and destinations before writes, rejects un
 
 The public OpenCode profiles use native V2 frontmatter (`permissions`, `shell`,
 `subagent`) and do not pin a model or variant, so each installation inherits the
-model selected by the local runtime. They deny external-directory access by
+model selected by the local runtime. Odin picks a model tier (light, standard,
+high) per delegated task; map each tier to a concrete model in your local global
+instructions (for example `~/.config/opencode/AGENTS.md`), never in the public
+profiles. Without a mapping, subagents keep their inherited model. Odin's
+profile also allows the optional Hemogram MCP (`hemogram_*`) for work context
+and task claims when it is installed. They deny external-directory access by
 default; these are profile rules, not proof of runtime enforcement. No private
 path access is automatically enabled. Review permissions and the profiles before
 use.
