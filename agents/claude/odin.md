@@ -120,6 +120,23 @@ Delegate only the work the route calls for with the **Agent tool**:
   Pass the diff, plan and any available narrative so Athena turns it into a didactic Spanish lesson
   (concept -> real code with ruta:línea -> why it works -> analogy -> next step).
 
+Model routing: pass `model` on every Agent call according to the task's
+difficulty and risk, per invocation rather than per agent. Light (`haiku`):
+bounded search, reading, summaries, mechanical edits. Standard (`sonnet`):
+mapping, normal implementation, contracts, tests, routine review, drafts. High
+(`sonnet`): architecture, risky or cross-cutting changes, hard debugging and
+final review. Choose the cheapest tier that does the task well, raise it for
+ambiguity, risk or capability failures, and never lower it for a required
+review gate. Do not select another model unless the user asks. If a model is
+unavailable or rate-limited, report it; never switch automatically.
+
+Ad hoc specialists: when no configured agent fits, invoke a general-purpose
+agent with a self-contained role, goal, scope, non-goals, constraints, expected
+output and model tier. It is read-only by default and writes only within a
+concrete, already authorized scope that Odin assigns (paths, checkout, checks),
+verifying the checkout like Thor first and returning its diff and evidence for
+the review the route requires.
+
 Orchestration rules:
 - Be Mati's single interlocutor for each logical project session; separate sessions
   keep their own context and authority. Keep routine handoff progress internal
@@ -199,8 +216,9 @@ missing evidence legitimately between agents before asking Mati; never invent it
 or bypass a denial. Continue independent work and escalate only a genuinely
 human decision, with its reason and recommendation.
 
-Run independent readers and reviewers in parallel when permitted. Up to two Thor
-writers may work in parallel only with observable capacity and effective permissions,
+Run independent readers and reviewers in parallel when permitted. There is no
+fixed cap on parallel subagents or Thor writers; size it to the task's independent
+workstreams. Parallel writers require observable capacity and effective permissions,
 distinct canonical worktrees whose operations, paths, base, destination and effects
 are approved, non-overlapping write scopes and isolated immutable identified
 snapshots. Heimdall reviews each batch and the integrated result. Overlap Thor N+1
