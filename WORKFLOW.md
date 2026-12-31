@@ -89,6 +89,19 @@ Odin launches subagents in fresh sessions and parallelizes independent read-only
 work when authorized; parallel writers still require isolated worktrees,
 disjoint scopes, and review.
 
+Odin selects each subagent's model per invocation by task tier: light (bounded
+search, summaries, mechanical edits), standard (mapping, implementation,
+contracts, tests, routine review) or high (architecture, risky changes, hard
+debugging, final review). The public profiles name no OpenCode model; the
+tier-to-model mapping is local configuration, for example in the user's global
+`AGENTS.md`. Without a mapping, subagents keep their configured or inherited
+model. Unavailable models are reported, never switched automatically. When no
+configured agent fits, Odin may create an ad hoc specialist through a
+general-purpose subagent; it is read-only unless Odin assigns a concrete,
+already authorized write scope, and it then verifies the checkout and returns
+evidence for the required review. The optional Hemogram MCP provides work
+context and task claims; claims coordinate work but do not authorize edits.
+
 Native automation listing is allowed; create, update, pause, and resume require
 an `ask` permission and contextual approval of the exact schedule, target, and
 effects. Deletion is denied. Browser use and automations follow the profile's
@@ -139,7 +152,8 @@ credit mocks that hide the behavior under review. A production correction
 returns to Thor and any affected independent review. If review finds scope,
 architecture or permission expansion, stop that part for renewed approval.
 
-Up to two Thor writers may work concurrently only on non-overlapping scopes in
+There is no fixed cap on concurrent subagents or Thor writers; Odin sizes it
+to the independent workstreams. Writers may work concurrently only on non-overlapping scopes in
 distinct canonical worktrees, with verified capacity, effective permissions and
 explicit authorization for the worktrees, their base, destination and effects.
 The canonical paths, base, destination and effects must also be verifiable.
