@@ -111,6 +111,28 @@ class OpenCodeAgentContractTests(unittest.TestCase):
         self.assertRegex(body.lower(), r'batches? of (at )?most five|up to five')
         self.assertIn('sessions', body.lower())
 
+    def test_odin_routes_models_by_tier_without_fixed_parallel_cap(self):
+        frontmatter, body = split_frontmatter((AGENTS / 'odin.md').read_text())
+        rules = parse_rules(frontmatter)
+        self.assertTrue(has_rule(rules, 'hemogram_*', '*', 'allow'))
+        lower = body.lower()
+        self.assertIn('<model_routing>', lower)
+        for tier in ('light', 'standard', 'high'):
+            self.assertRegex(lower, r'\|\s*' + tier + r'\s*\|')
+        self.assertIn('never switch models automatically', lower)
+        self.assertIn('ad hoc specialist', lower)
+        self.assertIn('no fixed', lower)
+        self.assertNotRegex(lower, r'up to two thor')
+        self.assertNotRegex(lower, r'(?m)^- [1-5] agents?:')
+        for path in (ROOT / 'agents' / 'claude' / 'odin.md', ROOT / 'WORKFLOW.md'):
+            with self.subTest(path=path.name):
+                self.assertNotRegex(path.read_text().lower(), r'up to two thor')
+
+    def test_public_profiles_do_not_name_unapproved_models(self):
+        for path in sorted((ROOT / 'agents').rglob('*.md')) + [ROOT / 'WORKFLOW.md', ROOT / 'README.md']:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotRegex(path.read_text().lower(), r'deepseek|v4-pro')
+
     def test_thor_remains_the_intentional_writer(self):
         frontmatter, _ = split_frontmatter((AGENTS / 'thor.md').read_text())
         rules = parse_rules(frontmatter)
