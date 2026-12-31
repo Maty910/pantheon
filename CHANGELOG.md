@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Let Odin choose each subagent's model per task by difficulty tier (light,
+  standard, high) in both runtimes; OpenCode tier-to-model mappings stay in
+  local configuration and unavailable models are never switched automatically.
+- Let Odin create ad hoc specialists through general-purpose subagents,
+  read-only by default and writing only within an authorized scope Odin assigns.
+- Remove the fixed two-writer cap and the 1–5 agent scale; parallelism follows
+  the task's independent workstreams under the existing isolation rules.
+- Allow the optional Hemogram MCP in Odin's OpenCode profile.
+
 ## [0.3.0] - 2026-12-27
 
 - Migrate the OpenCode agent profiles to native V2 `permissions` arrays using
