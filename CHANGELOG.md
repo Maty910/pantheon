@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
 - Let Odin choose each subagent's model per task by difficulty tier (light,
   standard, high) in both runtimes; OpenCode tier-to-model mappings stay in
   local configuration and unavailable models are never switched automatically.
